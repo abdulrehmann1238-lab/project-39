@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  
+  --color-primary: #1d4a47; /* Deep Teal */
+  --color-accent-gold: #c8a261; /* Muted Gold */
+  --color-accent-terracotta: #d17a60; /* Soft Terracotta */
+  --color-accent-blue: #7c92a6; /* Dusty Blue */
+  --color-warm-cream: #faf8f5; /* Warm Ivory background */
+  --color-warm-stone: #efece6; /* Stone */
+  --color-warm-charcoal: #222423; /* Muted charcoal */
+  --color-warm-sand: #f5efeb; /* Sand */
+  --color-muted-sage: #8fa89b; /* Muted Sage */
+}
+
+:root {
+  --background: #faf8f5;
+  --foreground: #222423;
+}
+
+/* Base custom styles */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #1d4a47;
+  color: #faf8f5;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #faf8f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8a261;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1d4a47;
+}
+
+/* Utility Animations */
+.cursor-dot {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #1d4a47;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.cursor-outline {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(29, 74, 71, 0.3);
+  border-radius: 50%;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out, background-color 0.3s, border-color 0.3s, width 0.3s, height 0.3s;
+}
+
+/* Soft transition utilities */
+.transition-smooth {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Premium Typography classes */
+.editorial-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.editorial-subtitle {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Custom ripple effect utility */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-premium::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 0;
+  background: rgba(250, 248, 245, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-premium:hover::after {
+  height: 300%;
+}
